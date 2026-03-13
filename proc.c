@@ -319,26 +319,54 @@ wait(void)
 //  - swtch to start running that process
 //  - eventually that process transfers control
 //      via swtch back to the scheduler.
+
+// Modified by EY to prioritize odd number PID's over even number PID's
+// It will always run odd number PID's first if they are runnable, then run even number PID's. If there are no odd number PID's, it will run the even number PID's as normal. 
+
 void
 scheduler(void)
 {
   struct proc *p;
   struct cpu *c = mycpu();
+  int odd_flag;  
+
   c->proc = 0;
   
   for(;;){
     // Enable interrupts on this processor.
+    odd_flag = 0;  
     sti();
-
+    
     // Loop over process table looking for process to run.
     acquire(&ptable.lock);
+    
+    // Looks through the process table for an odd PID.
+    for(p = ptable.proc; p < &ptable.proc[NPROC]; p++){
+      // Skip if process is not runnable 
+      if(p->state != RUNNABLE)
+        continue;
+      // Sets flag to 1 if an odd PID is found 
+      if(p->pid % 2 == 1) {
+        odd_flag = 1; 
+        // Will run *all* odd PID's if there is at least one odd  
+        break; 
+      }
+    }
+    
+    // Loop through the table and find runnable processes 
     for(p = ptable.proc; p < &ptable.proc[NPROC]; p++){
       if(p->state != RUNNABLE)
         continue;
 
+      // Skip even PID if odd PID is found in table 
+      if(odd_flag == 1 && p->pid % 2 == 0) {
+          continue; 
+      } 
+      
+      // Will run all odd PID's first, then even PID's if there are no odd PID's. 
       // Switch to chosen process.  It is the process's job
       // to release ptable.lock and then reacquire it
-      // before jumping back to us.
+      // before jumping back to us
       c->proc = p;
       switchuvm(p);
       p->state = RUNNING;
