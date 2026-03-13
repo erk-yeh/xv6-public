@@ -1,3 +1,13 @@
+/***
+    Eric Yeh NUID: 001413993
+
+    This program allows for testing the date system call in the shell 
+    It will print out the current date and time in EST (UTC-5). It will perform the necessary conversion 
+    For the sake of simplicity, the conversion only occurs to the month and day, assuming it is not the 1st of the month. 
+    
+    ex. input: a b | c | d
+*/
+
 #include "types.h" 
 #include "user.h"
 #include "date.h"

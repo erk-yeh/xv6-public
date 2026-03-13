@@ -1,3 +1,14 @@
+/***
+    Eric Yeh NUID: 001413993
+
+    This program allows for testing of the ps system call in the shell 
+    It will create two additional child processes to display as well. One will be runable or sleeping, the other wil be a zombie
+
+    Will print out the list of processes in the process table with their PID, name, state, and parent PID. 
+    
+    ex. ps 
+*/
+
 #include "types.h" 
 #include "user.h" 
 

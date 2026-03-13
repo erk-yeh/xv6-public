@@ -90,6 +90,8 @@ sys_uptime(void)
   return xticks;
 }
 
+// Added by EY 
+// Gets the current date and time from CMOS and stores it in rtcdate struct  
 int 
 sys_date(void) //added by EY
 {
@@ -100,6 +102,8 @@ sys_date(void) //added by EY
   return 0;
 }   
 
+//Added by EY 
+// Calls the ps function from proc.c to print all processes within the process table 
 int sys_ps(void) //added by EY
 {
   ps(); 
