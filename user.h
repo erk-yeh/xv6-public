@@ -24,6 +24,7 @@ char* sbrk(int);
 int sleep(int);
 int uptime(void);
 int date(struct rtcdate *); //added by EY 
+int ps(void); //added by EY 
 
 // ulib.c
 int stat(const char*, struct stat*);

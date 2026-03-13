@@ -120,6 +120,7 @@ void            userinit(void);
 int             wait(void);
 void            wakeup(void*);
 void            yield(void);
+void            ps(void); //added by EY
 
 // swtch.S
 void            swtch(struct context**, struct context*);

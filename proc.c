@@ -532,3 +532,44 @@ procdump(void)
     cprintf("\n");
   }
 }
+
+// Added by EY 
+// Loops through all processes in the process table until the end is reached
+// Prints out the PID, name, state, and parent PID of each process  
+// Based the approach from procdump(), simply added the parent PID  
+void 
+ps(void) {
+  static char *states[] = {
+  [UNUSED]    "unused",
+  [EMBRYO]    "embryo",
+  [SLEEPING]  "sleep ",
+  [RUNNABLE]  "runble",
+  [RUNNING]   "run   ",
+  [ZOMBIE]    "zombie"
+  };
+  //int i; 
+  struct proc *p; 
+  char *state; 
+  //uint pc[10]; 
+
+  cprintf("PID\tName\tState\tParentPID\n"); //print out the header for the process list
+  // Loop through process table similar to procdump().
+  for(p = ptable.proc; p < &ptable.proc[NPROC]; p++){
+    // Skips unused process entries in table. 
+    if(p->state == UNUSED)
+      continue;
+    // Determines state of process 
+    if(p->state >= 0 && p->state < NELEM(states) && states[p->state])
+      state = states[p->state];
+    else
+      state = "???";
+
+    // Print out the PID, name, state, and parent PID. Does not print Parent PID if it doesn't exist 
+    if(p->parent) { 
+      cprintf("%d\t%s\t%s\t%d\n", p->pid, p->name, state, p->parent->pid);
+    } 
+    else {
+      cprintf("%d\t%s\t%s\n", p->pid, p->name, state);
+    }
+  }
+}

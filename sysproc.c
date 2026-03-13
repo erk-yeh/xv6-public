@@ -99,3 +99,9 @@ sys_date(void) //added by EY
   cmostime(d);
   return 0;
 }   
+
+int sys_ps(void) //added by EY
+{
+  ps(); 
+  return 0;
+} 

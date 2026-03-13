@@ -21,3 +21,4 @@
 #define SYS_mkdir  20
 #define SYS_close  21
 #define SYS_date   22  //added by EY 
+#define SYS_ps     23  //added by EY
